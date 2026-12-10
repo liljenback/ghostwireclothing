@@ -447,16 +447,26 @@ a:focus {
   max-height: 180px;
   overflow: auto;
   overflow-wrap: anywhere;
-  font-size: 21px;
+  font-size: 26px;
   font-weight: 700;
   line-height: 1.45;
   text-align: center;
 }
 
 @media (max-width: 991px) {
+  .ghost-joke-text {
+    font-size: 21px;
+  }
+
   [data-ghost-hero] .detail-box h1 {
     font-size: 3rem;
     line-height: 1.15;
+  }
+}
+
+@media (max-width: 767px) {
+  .ghost-joke-text {
+    font-size: 18px;
   }
 }
 

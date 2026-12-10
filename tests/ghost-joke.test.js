@@ -169,7 +169,8 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 1280, height: 72
         face.centerY - face.top - bounds.height * 197 / 200));
       assert.ok(Math.abs(bounds.y - expectedTop) < 2, "bubble's lower-right tail must point toward the mouth");
       assert.ok(bounds.y + bounds.height / 2 < face.centerY, "bubble body must sit above the mouth");
-      await expect(bubble.locator(".ghost-joke-text")).toHaveCSS("font-size", "21px");
+      const expectedFontSize = viewport.width <= 767 ? "18px" : viewport.width <= 991 ? "21px" : "26px";
+      await expect(bubble.locator(".ghost-joke-text")).toHaveCSS("font-size", expectedFontSize);
       await expect(bubble.locator(".ghost-joke-text")).toHaveCSS("font-weight", "700");
       assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= viewport.width);
       assert.deepEqual(await heading.boundingBox(), originalHeading, "joke must not move the sale text");
