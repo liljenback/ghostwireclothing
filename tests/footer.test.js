@@ -28,7 +28,7 @@ test("homepage and nested pages share a footer with working navigation and no di
   }
 });
 
-test("social icons use external profile destinations and cookie preferences remain an action", () => {
+test("social icons use external profile destinations", () => {
   const html = footer("public/index.html");
   const social = html.match(/<div class="footer_social"[\s\S]*?<\/div>/)[0];
   for (const [, url, attributes] of social.matchAll(/<a href="([^"]+)"([^>]*)>/g)) {
@@ -38,5 +38,4 @@ test("social icons use external profile destinations and cookie preferences rema
     assert.match(attributes, /aria-label="[^"]+"/);
     assert.match(attributes, /rel="noopener noreferrer"/);
   }
-  assert.match(html, /<button[^>]+type="button"[^>]+onclick="openConsentModal\(\);">Cookie Preferences<\/button>/);
 });

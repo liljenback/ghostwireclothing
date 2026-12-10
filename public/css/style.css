@@ -10,23 +10,6 @@ body {
   overflow-x: hidden;
 }
 
-/* #tagsLibraryForm {
-  transform: scale(0);
-  transition: transform 0.3s ease-in-out;
-}
-
-#tagsLibraryForm.show {
-  transform: scale(1);
-} */
-/* AJO In-App Styles */
-div#alloy-messaging-container {
-  background-color: rgba(0, 0, 0, 0) !important;
-}
-
-div#alloy-overlay-container {
-  display: none;
-}
-
 /* Buy buttons */
 button.option2 {
   border: none;
@@ -1174,15 +1157,6 @@ a:focus {
   color: #002c3e;
   font-weight: 600;
   white-space: normal;
-}
-.footer_section .footer-cookie-preferences {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-decoration: underline;
-  cursor: pointer;
 }
 .footer_section a:focus-visible,
 .footer_section button:focus-visible {

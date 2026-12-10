@@ -31,224 +31,10 @@
   <!-- responsive style -->
   <link href="/css/responsive.css" rel="stylesheet" />
   <!-- Preconnects -->
-  <link rel="preconnect" href="https://assets.adobedtm.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" />
-  <link rel="preconnect" href="https://experienceedgeearlya.tt.omtrdc.net" />
-  <link rel="preconnect" href="https://edge.adobedc.net" />
   <script>
     window.digitalData = {"page":"privacy_policy","siteSection":"","products":[{"image":"p1.png","color":"gray","cat1Tag":"mens","cat1Name":"Men's","cat2Tag":"shirts","cat2Name":"Shirts","cat3Tag":"long-sleeve","cat3Name":"Long Sleeve","name":"Classic No Tuck Dress Shirt","price":49.5,"rating":4,"url":"products/001.html","id":"4001"},{"image":"p2.png","color":"black","cat1Tag":"mens","cat1Name":"Men's","cat2Tag":"shirts","cat2Name":"Shirts","cat3Tag":"long-sleeve","cat3Name":"Long Sleeve","name":"Multistack Everyday Shirt","price":65,"rating":3,"url":"products/002.html","id":"4002"},{"image":"p3.png","color":"violet","cat1Tag":"womens","cat1Name":"Women's","cat2Tag":"dress","cat2Name":"Dress","cat3Tag":"strapless","cat3Name":"Strapless","name":"A-Line Strapless Chiffon Floor-Length Dress","price":109.99,"rating":5,"url":"products/003.html","id":"4003"},{"image":"p4.png","color":"red","cat1Tag":"womens","cat1Name":"Women's","cat2Tag":"dress","cat2Name":"Dress","cat3Tag":"sleeveless","cat3Name":"Sleeveless","name":"Sweetheart Sleeveless Short Tulle Homecoming Dress","price":99,"rating":4,"url":"products/004.html","id":"4004"}]};
   </script>
-  <script>
-    const getServerTimingDescription = (name) => { const nav = performance.getEntriesByType('navigation')[0]; if (!nav?.serverTiming) return null; const entry = nav.serverTiming.find(st => st.name === name); return entry?.description || null; };
-    const getMetaContentValue = (name) => { const meta = document.querySelector(`meta[name="${name}"]`); return meta ? meta.getAttribute('content') : null; }; 
-    const hasExistingIdentity = (orgId) => {
-      const prefix = `kndctr_${orgId}_AdobeOrg_identity=`;
-      let result = document.cookie
-        .split(';')
-        .map(c => c.trim())
-        .some(c => c.startsWith(prefix));
-      console.log(`Has existing identity: ${result}`);
-      return result;
-    };
-  </script>
-  <script>
-    // Modified Web SDK prehiding snippet to work for both target and web sdk. (Assuming only one is active at a time.)
-    !function (e, a, n, t) {
-      var i = e.head;
-
-      if (i) {
-        if (a) return;
-        var x = e.createElement("style");
-        x.id = "alloy-prehiding";
-        x.innerText = n;
-        i.appendChild(x);
-
-        var y = e.createElement("style");
-        y.id = "at-body-style";
-        y.innerText = n;
-        i.appendChild(y);
-
-        setTimeout(function () {
-          x.parentNode && x.parentNode.removeChild(x);
-          y.parentNode && y.parentNode.removeChild(y);
-        }, t);
-
-        // When x or y is removed, remove the other.
-        new MutationObserver(function () {
-          if (!x.parentNode || !y.parentNode) {
-            x.parentNode && x.parentNode.removeChild(x);
-            y.parentNode && y.parentNode.removeChild(y);
-            this.disconnect();
-          }
-        }).observe(i, { childList: true });
-      }
-    }(document, document.location.href.indexOf("adobe_authoring_enabled") !== -1, "body { opacity: 0 !important }", 500);
-
-    (function () {
-      /*
-      const addAssuranceToken = function (target, that, args) {
-        const assuranceSessionId = window.localStorage.getItem("assuranceSessionId");
-        const [url, data] = args;
-        const newUrl = assuranceSessionId ? `${url}&adobeAepValidationToken=${assuranceSessionId}` : url;
-        return target.apply(that, [newUrl, data]);
-      };
-
-      window.fetch = new Proxy(window.fetch, {
-        apply: addAssuranceToken
-      });
-      navigator.sendBeacon = new Proxy(navigator.sendBeacon, {
-        apply: addAssuranceToken
-      });
-      */
-
-      window.defaultTagsLibrary = "<scr" + "ipt src=\"https://assets.adobedtm.com/22bf1a13013f/9faa85a41376/launch-3c728d00e6bc-development.min.js\" async></scr" + "ipt>";
-      const tagsLibrary = window.localStorage.getItem("tagsLibrary") || window.defaultTagsLibrary;
-      const url = /src="([^"]+)"/.exec(tagsLibrary)[1];
-      const tagsScript = document.createElement("script");
-      tagsScript.src = url;
-      tagsScript.async = true;
-      document.head.appendChild(tagsScript);
-
-    })();
-  </script>
-  <style>
-    body.consent-modal-open > *:not(.modal):not(.modal-backdrop) {
-      filter: blur(3px);
-      user-select: none;
-      pointer-events: none;
-    }
-  </style>
-  <script>
-    // Consent management
-    function getCookie(name) {
-      var match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
-      return match ? match[2] : null;
-    }
-
-    function setCookie(name, value, days) {
-      var expires = '';
-      if (days) {
-        var date = new Date();
-        date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
-        expires = '; expires=' + date.toUTCString();
-      }
-      var domain = window.location.hostname.split('.').slice(-2).join('.');
-      document.cookie = name + '=' + value + expires + '; path=/; domain=' + domain + '; SameSite=Lax';
-    }
-
-    function setConsent(optOut) {
-      if (typeof alloy === 'undefined') {
-        console.warn('alloy is not defined');
-        return;
-      }
-      var consentVal = optOut ? 'n' : 'y';
-      alloy("setConsent", {
-        consent: [{
-          standard: "Adobe",
-          version: "2.0",
-          value: {
-            collect: { val: consentVal },
-            metadata: { time: new Date().toISOString() }
-          }
-        }]
-      });
-      console.log('Consent set to ' + consentVal);
-    }
-
-    function waitForAlloyThen(callback) {
-      if (typeof alloy !== 'undefined') {
-        callback();
-      } else {
-        setTimeout(function () { waitForAlloyThen(callback); }, 200);
-      }
-    }
-
-    // URL parameter override
-    (function () {
-      function getUrlParameter(name) {
-        name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
-        var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
-        var results = regex.exec(location.search);
-        return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
-      }
-      var optOutParam = getUrlParameter('opt-out');
-      if (optOutParam !== '') {
-        setCookie('ConsentStatus', optOutParam === 'true' ? 'out' : 'in', 365);
-      }
-    })();
-
-    function ensureConsentModal() {
-      if (document.getElementById('consentModal')) return;
-      var modalHtml =
-        '<div class="modal fade" id="consentModal" tabindex="-1" role="dialog" aria-labelledby="consentModalLabel" aria-hidden="true">' +
-          '<div class="modal-dialog modal-dialog-centered" role="document">' +
-            '<div class="modal-content">' +
-              '<div class="modal-header">' +
-                '<h5 class="modal-title" id="consentModalLabel">Cookie Consent</h5>' +
-              '</div>' +
-              '<div class="modal-body">' +
-                '<p>Help make our product better for you and all users! We collect analytics telemetry\u2014including usage patterns, performance metrics, and diagnostic data\u2014to identify issues, improve features, and enhance your experience.</p>' +
-                '<p>Do you consent to the collection of analytics telemetry? You can change your preference anytime via the cookie settings link at the bottom of the page. <a href="/privacy_policy.html" target="_blank">Privacy Policy</a></p>' +
-              '</div>' +
-              '<div class="modal-footer">' +
-                '<button type="button" class="btn btn-outline-secondary" id="consentNoBtn">No</button>' +
-                '<button type="button" class="btn btn-primary" id="consentYesBtn">Yes</button>' +
-              '</div>' +
-            '</div>' +
-          '</div>' +
-        '</div>';
-      document.body.insertAdjacentHTML('beforeend', modalHtml);
-
-      function handleConsent(consented) {
-        setCookie('ConsentStatus', consented ? 'in' : 'out', 365);
-        document.body.classList.remove('consent-modal-open');
-        var modalEl = document.getElementById('consentModal');
-        var modal = bootstrap.Modal.getInstance(modalEl);
-        if (modal) modal.hide();
-        waitForAlloyThen(function () {
-          setConsent(!consented);
-        });
-      }
-
-      document.getElementById('consentYesBtn').addEventListener('click', function () {
-        handleConsent(true);
-      });
-
-      document.getElementById('consentNoBtn').addEventListener('click', function () {
-        handleConsent(false);
-      });
-    }
-
-    function openConsentModal() {
-      ensureConsentModal();
-      document.body.classList.add('consent-modal-open');
-      var modalEl = document.getElementById('consentModal');
-      var modal = bootstrap.Modal.getOrCreateInstance(modalEl, { backdrop: true, keyboard: true });
-      modalEl.addEventListener('hidden.bs.modal', function () {
-        document.body.classList.remove('consent-modal-open');
-        if (!getCookie('ConsentStatus')) {
-          setCookie('ConsentStatus', 'out', 365);
-          waitForAlloyThen(function () { setConsent(true); });
-        }
-      }, { once: true });
-      modal.show();
-    }
-
-    document.addEventListener('DOMContentLoaded', function () {
-      var consentCookie = getCookie('ConsentStatus');
-
-      if (consentCookie) {
-        waitForAlloyThen(function () {
-          setConsent(consentCookie === 'out');
-        });
-        return;
-      }
-
-      openConsentModal();
-    });
-  </script>
-  <script src="/js/thumbmark.js" defer></script>
-  <script src="/js/mouse-tracking.js" defer></script>
 </head>
 
 <body class="sub_page">
@@ -408,14 +194,14 @@
       <div class="row">
         <div class="col-md-10 offset-md-1">
 
-          <p><strong>Effective Date:</strong> March 19, 2026</p>
+          <p><strong>Effective Date:</strong> December 10, 2026</p>
 
           <p>Ghostwire Clothing ("we", "us", or "our") operates the Ghostwire Clothing website. This Privacy Policy explains how we collect, use, and protect your information when you visit our site.</p>
 
           <h4 class="mt-4 mb-3">1. Information We Collect</h4>
           <p>We may collect the following types of information:</p>
           <ul>
-            <li><strong>Analytics Telemetry:</strong> Usage patterns, performance metrics, and diagnostic data collected through cookies and similar technologies to help us improve the site.</li>
+            <li><strong>Request Information:</strong> Standard web request details, such as your IP address, browser type, requested pages and timestamps, recorded by our servers and content delivery providers.</li>
             <li><strong>Contact Information:</strong> If you contact us via our contact form, we collect your name, email address, and message content.</li>
             <li><strong>Order Information:</strong> When you make a purchase, we collect details necessary to process your order such as shipping address and payment information.</li>
           </ul>
@@ -430,16 +216,12 @@
             <li>Analyze site traffic and usage trends</li>
           </ul>
 
-          <h4 class="mt-4 mb-3">3. Cookies &amp; Analytics</h4>
-          <p>We use cookies and analytics tools to collect telemetry data about how visitors interact with our site. This data is used solely to improve your experience and is not sold to third parties.</p>
-          <p>When you first visit our site, you will be presented with a consent prompt asking whether you agree to analytics data collection. You can change your preference at any time by clicking the <strong>Cookie Preferences</strong> link in the footer of any page.</p>
-          <p>We run a browser fingerprint experiment automatically on each page load, independently of your analytics consent choice, using the free, open-source ThumbmarkJS library loaded from jsDelivr. It combines browser signals such as canvas, audio, fonts, graphics, hardware, language and screen settings; WebRTC is excluded. jsDelivr receives your IP address and normal request metadata when the library loads. Thumbmark telemetry and collection beacons are disabled. We send the full Thumbmark result, including the fingerprint hash, component details, library version, detailed calculation timings and any returned diagnostic information, to our client signals endpoint at <code>https://www.ghostwireclothing.com/api/client_hints</code> for browser diagnostics. We also include custom WebGL signals containing the graphics vendor and renderer strings when available, with indicators for ANGLE and SwiftShader, plus custom display signals containing screen size, available screen area, viewport and browser window dimensions, and device pixel ratio. We also collect the browser-reported WebDriver automation indicator when available. Results are also available in page memory and the browser console for testing; this integration does not save them to browser storage.</p>
-          <p>Custom diagnostics also include WebGL collection status, supported graphics extensions and selected graphics limits, plus a snapshot of whether the document has focus and its visibility state. We do not collect typed content or interaction timing as part of these custom diagnostics.</p>
-          <p>A separate interaction diagnostics experiment also starts automatically, independently of analytics consent. It records changed mouse positions with relative timestamps and derived speeds approximately every 30 milliseconds, and horizontal and vertical page and scrollable-container positions approximately every 50 milliseconds, preserving trailing adjustments. We also record mouse button presses, releases and clicks, modifier-key flags, target element tag names, structural selectors and link URLs, page URLs, viewport dimensions and device pixel ratio, page-visit identifiers, event ordering, and changes in navigation, focus and visibility. Events are sent to <code>https://www.ghostwireclothing.com/api/interactions</code> in batches approximately every two seconds while buffered, when the buffer fills, on clicks, and at page lifecycle boundaries including leaving the page. These signals support diagnostics and coarse interaction replay. Batches include the stored analytics consent choice, available Thumbmark hash and, when available from Adobe Web SDK, the Adobe Experience Cloud ID (ECID) to associate interactions with our web analytics data. ECID lookup does not change your Adobe consent settings. We do not collect typed content or DOM snapshots in this experiment. Events are buffered in page memory, not browser storage; delivery is best-effort.</p>
-          <p>Choosing <strong>No</strong> in Cookie Preferences applies to analytics, not these fingerprint and mouse diagnostics experiments or their uploads. Leaving the page clears their in-memory results, but does not remove data already received by the server. Previously printed console output can be removed using your browser's Clear Console action.</p>
+          <h4 class="mt-4 mb-3">3. Cookies &amp; Browser Storage</h4>
+          <p>Our site stores your shopping cart in your browser's local storage so it is available as you browse. The site itself does not load analytics, browser fingerprinting or interaction tracking scripts.</p>
+          <p>Our content delivery providers may offer optional analytics or automated-traffic detection features. If we enable such features, we will describe them, and any choices available to you, on this page.</p>
 
           <h4 class="mt-4 mb-3">4. Third-Party Services</h4>
-          <p>We may use third-party services (such as Adobe Experience Platform) to process analytics data on our behalf. These services are contractually obligated to handle your data securely and only as instructed by us.</p>
+          <p>We may use third-party services (such as content delivery networks and Adobe Experience Platform) to deliver our site and process data on our behalf. These services are contractually obligated to handle your data securely and only as instructed by us.</p>
 
           <h4 class="mt-4 mb-3">5. Data Sharing</h4>
           <p>We do not sell your personal information. We may share data with trusted service providers who assist in operating our website and processing orders, subject to confidentiality agreements.</p>
@@ -450,7 +232,6 @@
           <h4 class="mt-4 mb-3">7. Your Rights</h4>
           <p>You have the right to:</p>
           <ul>
-            <li>Opt out of analytics data collection at any time via the Cookie Preferences link in the footer</li>
             <li>Request access to the personal data we hold about you</li>
             <li>Request deletion of your personal data</li>
           </ul>
@@ -527,7 +308,6 @@
           <p>
             &copy; <span id="displayYear"></span> All Rights Reserved By Ghostwire Clothing
             &nbsp;|&nbsp; <a href="/privacy_policy.html">Privacy Policy</a>
-            &nbsp;|&nbsp; <button class="footer-cookie-preferences" type="button" onclick="openConsentModal();">Cookie Preferences</button>
           </p>
         </div>
       </div>

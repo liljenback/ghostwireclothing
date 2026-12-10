@@ -9,7 +9,6 @@ const screenshots = path.resolve(__dirname, "../artifacts/ghost-joke");
 
 async function openPage(browser, viewport) {
   const context = await browser.newContext({ viewport });
-  await context.addCookies([{ name: "ConsentStatus", value: "in", url: "https://ghostwire.test" }]);
   await context.route("**/*", async route => {
     const url = new URL(route.request().url());
     if (url.origin !== "https://ghostwire.test" || route.request().method() !== "GET") return route.abort();

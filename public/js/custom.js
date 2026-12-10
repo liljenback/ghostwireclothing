@@ -8,50 +8,6 @@ function getYear() {
 
 getYear();
 
-/** google_map js **/
-function myMap() {
-  var mapProp = {
-    center: new google.maps.LatLng(40.712775, -74.005973),
-    zoom: 18,
-  };
-  var map = new google.maps.Map(document.getElementById("googleMap"), mapProp);
-}
-
-// Set the tags library script in the settings form id=tagsLibrary input
-var tagsLibraryInput = document.getElementById("tagsLibrary");
-if (tagsLibraryInput) {
-  tagsLibraryInput.value = window.localStorage.getItem("tagsLibrary") || defaultTagsLibrary;
-}
-
-var navSettingsEl = document.getElementById("navSettings");
-if (navSettingsEl) {
-  navSettingsEl.addEventListener("click", function () {
-    var form = document.getElementById("tagsLibraryForm");
-    if (form) form.style.display = form.style.display === "none" ? "" : "none";
-  });
-}
-
-var tagsResetEl = document.getElementById("tagsLibraryReset");
-if (tagsResetEl) {
-  tagsResetEl.addEventListener("click", function (e) {
-    e.preventDefault();
-    window.localStorage.removeItem("tagsLibrary");
-    document.location.reload();
-  });
-}
-
-var tagsSubmitEl = document.getElementById("tagsLibrarySubmit");
-if (tagsSubmitEl) {
-  tagsSubmitEl.addEventListener("click", function (e) {
-    e.preventDefault();
-    var el = document.getElementById("tagsLibrary");
-    if (el) {
-      window.localStorage.setItem("tagsLibrary", el.value);
-    }
-    document.location.reload();
-  });
-}
-
 function getCart() {
   return JSON.parse(window.localStorage.getItem("cart") || "[]");
 }
@@ -156,22 +112,3 @@ if (paySubmit) {
     document.location = "/success.html";
   });
 }
-
-var clearAJO = document.getElementById("clearAJOStorage");
-if (clearAJO) {
-  clearAJO.addEventListener("click", function (e) {
-    e.preventDefault();
-    Object.keys(window.localStorage)
-      .filter(function (key) { return key.endsWith("decisioning.events"); })
-      .forEach(function (key) { window.localStorage.removeItem(key); });
-  });
-}
-
-var debugOn = document.getElementById("debugOn");
-if (debugOn) {
-  debugOn.addEventListener("click", function (e) {
-    e.preventDefault();
-    window._satellite.setDebug(true);
-  });
-}
-
