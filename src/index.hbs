@@ -11,9 +11,18 @@ pageName: index
   <div class="hero_area">
     {{> nav active='home'}}
     <!-- slider section -->
-    <section class="slider_section ">
+    <section class="slider_section " data-ghost-hero>
       <div class="slider_bg_box">
         <img src="images/slider-bg-santa.jpg" loading="lazy" alt="Sale promotion banner">
+      </div>
+      <button class="ghost-joke-trigger" type="button" aria-label="Tell a ghost joke"
+        title="Tell a ghost joke" aria-controls="ghost-joke" aria-expanded="false" hidden></button>
+      <div class="ghost-joke" id="ghost-joke" role="status" aria-live="polite" aria-atomic="true" hidden>
+        <svg class="ghost-joke-shape" viewBox="0 0 340 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M20 3 H287 Q304 3 304 20 V130 L337 197 L265 164 H20 Q3 164 3 147 V20 Q3 3 20 3 Z"
+            fill="white" stroke="black" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+        </svg>
+        <p class="ghost-joke-text"></p>
       </div>
       <div id="customCarousel1" class="carousel slide" data-bs-ride="carousel">
         <div class="carousel-inner">
@@ -91,6 +100,7 @@ pageName: index
   </main>
 
   {{> footer}}
+  <script src="/js/ghost-joke.js" defer></script>
 </body>
 
 </html>

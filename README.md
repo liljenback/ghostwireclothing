@@ -88,8 +88,13 @@ IDs, timing and sequence numbers, available ECID/Thumbmark identifiers and the
 stored analytics consent choice. Alloy XDM collection remains unchanged.
 
 Inspect `window.mouseTrackingResult` for the latest batch. Run
-`node --test tests/mouse-tracking.test.js` for collection checks; live capture
-and replay validation follow deployment.
+`node --test tests/mouse-tracking.test.js` for collection checks.
+
+Run `node tests/session-replay.cjs` for live production capture and replay. It
+sends opted-in test traffic, saves JSON, screenshots and videos under the ignored
+`artifacts/session-replay/` directory, and blocks writes during replay.
+`REPLAY_SPEED=0.5` slows replay; `HEADED=1` shows the browser when a display is
+available. Endpoint rejection fails the check even if browser replay succeeds.
 
 ## Browser Fingerprint Experiment
 
