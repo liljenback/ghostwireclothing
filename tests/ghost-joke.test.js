@@ -79,6 +79,44 @@ test("ghost jokes require a nonblank provider result, render as text, and dismis
   } finally { await browser.close(); }
 });
 
+test("tellJoke presents custom text without a provider and ghost clicks use the global function", async () => {
+  const browser = await chromium.launch();
+  try {
+    const { page, context } = await openPage(browser, { width: 1440, height: 1000 });
+    const bubble = page.locator("#ghost-joke");
+    await page.evaluate(() => {
+      delete window.getGhostJoke;
+      window.tellJoke("  A custom console joke!  ");
+    });
+    await expect(bubble).toBeVisible();
+    await expect(bubble).toHaveText("A custom console joke!");
+    await expect(page.getByRole("button", { name: "Tell a ghost joke" })).toHaveAttribute("aria-expanded", "true");
+    await page.evaluate(() => window.tellJoke('<img src=x onerror="alert(1)">'));
+    await expect(bubble).toHaveText('<img src=x onerror="alert(1)">');
+    assert.equal(await bubble.locator("img").count(), 0);
+    for (const value of [undefined, null, "", "  \n ", 42]) {
+      await page.evaluate(value => {
+        window.tellJoke("Previous joke");
+        window.tellJoke(value);
+      }, value);
+      await expect(bubble).toBeHidden();
+    }
+    await page.evaluate(() => {
+      const presentJoke = window.tellJoke;
+      window.presentedJokes = [];
+      window.tellJoke = joke => {
+        window.presentedJokes.push(joke);
+        presentJoke(joke);
+      };
+      window.getGhostJoke = () => "A joke from the ghost";
+    });
+    await page.getByRole("button", { name: "Tell a ghost joke" }).click();
+    await expect(bubble).toHaveText("A joke from the ghost");
+    assert.deepEqual(await page.evaluate(() => window.presentedJokes), ["A joke from the ghost"]);
+    await context.close();
+  } finally { await browser.close(); }
+});
+
 test("async jokes cannot reopen a dismissed bubble or replace a newer joke", async () => {
   const browser = await chromium.launch();
   try {
@@ -98,6 +136,15 @@ test("async jokes cannot reopen a dismissed bubble or replace a newer joke", asy
     await expect(bubble).toHaveText("New joke");
     await page.evaluate(() => window.resolveJoke("Old joke"));
     await expect(bubble).toHaveText("New joke");
+    await page.evaluate(() => {
+      window.getGhostJoke = () => new Promise(resolve => { window.resolveJoke = resolve; });
+    });
+    await trigger.click();
+    await page.evaluate(() => {
+      window.tellJoke("Custom console joke");
+      window.resolveJoke("Late provider joke");
+    });
+    await expect(bubble).toHaveText("Custom console joke");
     await page.evaluate(() => { window.getGhostJoke = () => Promise.reject(new Error("No joke")); });
     await trigger.click();
     await expect(bubble).toBeHidden();
@@ -116,7 +163,8 @@ test("jokes disappear after reading time, reset the timer on each click, and all
     await trigger.click();
     await page.clock.runFor(7000);
     await expect(bubble).toBeVisible();
-    await trigger.click();
+    await page.evaluate(() => window.tellJoke("A custom console joke"));
+    await expect(bubble).toHaveText("A custom console joke");
     await page.clock.runFor(1000);
     await expect(bubble).toBeVisible();
     await page.clock.runFor(6999);

@@ -62,19 +62,25 @@
       offsetTop + height * 0.43 - bubble.offsetHeight * 197 / 200)) + "px";
   }
 
+  window.tellJoke = function (joke) {
+    dismiss();
+    if (typeof joke !== "string" || !joke.trim()) return;
+    text.textContent = joke.trim();
+    bubble.hidden = false;
+    positionTrigger();
+    trigger.setAttribute("aria-expanded", "true");
+    const readingTime = Math.max(8000, joke.trim().split(/\s+/).length * 350 + 2000);
+    dismissTimer = setTimeout(dismiss, readingTime);
+  };
+
   trigger.addEventListener("click", async function () {
     dismiss();
     if (typeof window.getGhostJoke !== "function") return;
     const currentRequest = requestId;
     try {
       const joke = await window.getGhostJoke();
-      if (currentRequest !== requestId || typeof joke !== "string" || !joke.trim()) return;
-      text.textContent = joke.trim();
-      bubble.hidden = false;
-      positionTrigger();
-      trigger.setAttribute("aria-expanded", "true");
-      const readingTime = Math.max(8000, joke.trim().split(/\s+/).length * 350 + 2000);
-      dismissTimer = setTimeout(dismiss, readingTime);
+      if (currentRequest !== requestId) return;
+      window.tellJoke(joke);
     } catch (error) {
       if (currentRequest === requestId) dismiss();
     }
