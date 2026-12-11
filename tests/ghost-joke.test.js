@@ -38,6 +38,7 @@ test("ghost jokes require a nonblank provider result, render as text, and dismis
     for (const joke of [...expectedJokes, expectedJokes[0]]) {
       await trigger.click();
       await expect(bubble).toHaveText(joke);
+      await expect(trigger).toHaveCSS("outline-style", "none");
     }
     await page.evaluate(() => { delete window.getGhostJoke; });
     await trigger.click();
@@ -66,6 +67,7 @@ test("ghost jokes require a nonblank provider result, render as text, and dismis
     await trigger.focus();
     await page.keyboard.press("Enter");
     await expect(bubble).toBeVisible();
+    await expect(trigger).toHaveCSS("outline-style", "none");
     await page.locator(".heading_container").first().click();
     await expect(bubble).toBeHidden();
     await trigger.scrollIntoViewIfNeeded();

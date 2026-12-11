@@ -410,9 +410,8 @@ a:focus {
   touch-action: manipulation;
 }
 
-.ghost-joke-trigger:focus-visible {
-  outline: 3px dashed #111;
-  outline-offset: -3px;
+.ghost-joke-trigger:focus {
+  outline: none;
 }
 
 [data-ghost-hero] .detail-box a {
