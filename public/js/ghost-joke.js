@@ -7,6 +7,8 @@
   const trigger = hero.querySelector(".ghost-joke-trigger");
   const bubble = hero.querySelector(".ghost-joke");
   const text = bubble.querySelector(".ghost-joke-text");
+  const shape = bubble.querySelector("svg");
+  const outline = shape.querySelector("path");
   let requestId = 0;
   let dismissTimer;
 
@@ -55,11 +57,15 @@
     });
     if (bubble.hidden) return;
     const faceLeft = imageLeft + offsetLeft + width * 0.64;
-    const bubbleWidth = Math.min(340, Math.max(0, faceLeft - 24));
+    const bubbleWidth = Math.min(480, Math.max(0, faceLeft - 24));
     bubble.style.width = bubbleWidth + "px";
     bubble.style.left = faceLeft - bubbleWidth - 8 + "px";
+    const bodyHeight = text.getBoundingClientRect().height;
+    const bubbleHeight = bubble.getBoundingClientRect().height;
+    shape.setAttribute("viewBox", "0 0 340 " + bubbleHeight);
+    outline.setAttribute("d", `M20 3 H287 Q304 3 304 20 V${bodyHeight - 34} L337 ${bubbleHeight - 3} L265 ${bodyHeight} H20 Q3 ${bodyHeight} 3 ${bodyHeight - 17} V20 Q3 3 20 3 Z`);
     bubble.style.top = imageTop + Math.max(8, Math.min(bounds.height - bubble.offsetHeight - 8,
-      offsetTop + height * 0.43 - bubble.offsetHeight * 197 / 200)) + "px";
+      offsetTop + height * 0.43 - (bubbleHeight - 3))) + "px";
   }
 
   window.tellJoke = function (joke) {

@@ -216,7 +216,7 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 1280, height: 72
       });
       assert.ok(Math.abs(bounds.x + bounds.width + 8 - face.left) < 2, "bubble must stay left of the face");
       const expectedTop = face.top + Math.max(8, Math.min(face.height - bounds.height - 8,
-        face.centerY - face.top - bounds.height * 197 / 200));
+        face.centerY - face.top - (bounds.height - 3)));
       assert.ok(Math.abs(bounds.y - expectedTop) < 2, "bubble's lower-right tail must point toward the mouth");
       assert.ok(bounds.y + bounds.height / 2 < face.centerY, "bubble body must sit above the mouth");
       const expectedFontSize = viewport.width <= 767 ? "18px" : viewport.width <= 991 ? "21px" : "26px";
@@ -230,6 +230,27 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 1280, height: 72
       assert.equal(await page.locator(".slider_section h1").evaluate(element => element.scrollWidth <= element.clientWidth), true);
       await fs.mkdir(screenshots, { recursive: true });
       await page.locator(".hero_area").screenshot({ path: path.join(screenshots, `joke-${viewport.width}.png`) });
+      const skeletonJoke = "Why couldn\u2019t the skeleton go to the Christmas party?\n\nBecause he had no body to go with!";
+      await page.evaluate(joke => window.tellJoke(joke), skeletonJoke);
+      await expect(bubble.locator(".ghost-joke-text")).toHaveText(skeletonJoke);
+      await expect(bubble.locator(".ghost-joke-text")).toHaveCSS("white-space", "pre-line");
+      assert.equal(await bubble.locator(".ghost-joke-text").evaluate(element =>
+        element.scrollHeight <= element.clientHeight && element.scrollWidth <= element.clientWidth), true,
+      "the full two-part Christmas joke must fit without scrolling");
+      assert.equal(await bubble.locator(".ghost-joke-text").evaluate(element => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        const bounds = element.getBoundingClientRect();
+        const bodyRight = bounds.left + bounds.width * 304 / 340;
+        return [...range.getClientRects()].every(rect => rect.width === 0 ||
+          (rect.left >= bounds.left + 6 && rect.right <= bodyRight - 6));
+      }), true, "every line must stay inside the SVG body, clear of the tail");
+      const expandedBounds = await bubble.boundingBox();
+      assert.ok(expandedBounds.y >= 0 && expandedBounds.y + expandedBounds.height <= viewport.height,
+        "the expanded bubble must stay in the viewport");
+      assert.equal(await bubble.locator("svg").evaluate(element => element.viewBox.baseVal.height), expandedBounds.height);
+      assert.deepEqual(await heading.boundingBox(), originalHeading, "a longer joke must not move the sale text");
+      await page.locator(".hero_area").screenshot({ path: path.join(screenshots, `skeleton-${viewport.width}.png`) });
       await page.evaluate(() => { window.getGhostJoke = () => "Boo! ".repeat(200) + "a".repeat(200); });
       await trigger.click();
       await expect(bubble).toBeVisible();
